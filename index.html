@@ -1,8 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile preview</title>
-<style>body{margin:0;background:#0d1117;color:#e6edf3;font:15px system-ui}header{position:sticky;top:0;display:flex;gap:8px;padding:10px;background:#161b22;z-index:2}
-button{background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:8px 14px;font:inherit}button[aria-pressed=true]{border-color:#247bff}
-main{max-width:830px;margin:0 auto;padding:16px}img{display:block;width:100%;height:auto;margin:0 0 16px}</style>
-<header><button data-l="en" aria-pressed="true">English</button><button data-l="hi" aria-pressed="false">हिन्दी</button></header><main id="m"></main>
-<script>const SRC=f=>'assets/'+f;const F={en:["hero.svg","about-life.svg","stack.svg","id-dashboard.svg","connect.svg"],hi:["hero.hi.svg","about-life.hi.svg","stack.svg","id-dashboard.svg","connect.hi.svg"]};
-function show(l){m.innerHTML=F[l].map(f=>`<img src="${SRC(f)}" alt="${f}">`).join("");document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l))}
-document.querySelectorAll("button").forEach(b=>b.onclick=()=>show(b.dataset.l));show("en")</script></html>
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VANSH (aka KRISHNA) — Founder @ Dr. Penguin</title>
+    <meta
+      name="description"
+      content="Portfolio of VANSH (aka KRISHNA) — Founder of Dr. Penguin, web & Telegram bot developer building cyber-physical security products and developer tools."
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VANSH (aka KRISHNA) — Founder @ Dr. Penguin" />
+    <meta
+      property="og:description"
+      content="Securing homes & SMBs: cameras meet cybersecurity. React, Vite, Tailwind CSS, Python & Node.js builder."
+    />
+    <meta property="og:url" content="https://spidertox.github.io/Vansh/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-cyber/30 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
