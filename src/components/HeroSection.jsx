@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, Shield, Terminal } from 'lucide-react';
+import { ArrowDownRight, CheckCircle2, Shield, Terminal } from 'lucide-react';
+import { BrandLogo } from './BrandLogo.jsx';
 import { SITE_META } from '../data/portfolio.js';
 import { SVG_CARD_MAP } from '../data/svgAssets.js';
 import { SvgCardFrame } from './SvgCardFrame.jsx';
@@ -34,9 +35,18 @@ export function HeroSection({ lang, copy, viewMode, onOpenTerminal }) {
 
   return (
     <section id="intro" className="scroll-mt-20 pt-8 sm:pt-12">
-      <div className="card-hairline relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div className="card-hairline relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
+        <div className="hero-glow pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full" />
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="mb-8"
+            >
+              <BrandLogo />
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
@@ -149,6 +159,16 @@ export function HeroSection({ lang, copy, viewMode, onOpenTerminal }) {
                 <Terminal className="h-4 w-4 text-cyber" />
                 <span>{copy.hero.secondaryCta}</span>
               </button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45, delay: 0.44 }}
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-muted"
+            >
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Building in public</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Mobile-first workflow</span>
             </motion.div>
           </div>
 

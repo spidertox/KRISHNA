@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Layers, Menu, Terminal, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo.jsx';
 
 const NAV_ITEMS = [
   { id: 'intro', key: 'intro' },
@@ -25,15 +26,10 @@ export function Navbar({
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a
           href="#intro"
-          className="group inline-flex items-center gap-2 font-mono text-sm font-bold text-ink"
+          className="group inline-flex items-center text-ink"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyber/50 bg-elevated text-xs text-ink shadow-glow transition group-hover:border-crimson/70">
-            V
-          </span>
-          <span className="hidden sm:inline">
-            <span className="text-muted">~/</span>vansh
-            <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-crimson align-middle" />
-          </span>
+          <span className="sm:hidden"><BrandLogo compact /></span>
+          <span className="hidden sm:inline"><BrandLogo /></span>
         </a>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
