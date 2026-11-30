@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { id: 'about', key: 'about' },
   { id: 'stack', key: 'stack' },
   { id: 'projects', key: 'projects' },
-  { id: 'identity', key: 'identity' },
   { id: 'connect', key: 'connect' },
 ];
 

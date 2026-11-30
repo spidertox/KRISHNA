@@ -18,8 +18,8 @@ export function BrandLogo({ compact = false }) {
       </svg>
       {!compact ? (
         <span className="leading-none">
-          <span className="block font-display text-sm font-bold tracking-[0.12em] text-ink">VANSH</span>
-          <span className="mt-1 block font-mono text-[9px] font-medium tracking-[0.18em] text-muted">DIGITAL STUDIO</span>
+          <span className="block font-display text-sm font-bold tracking-[0.12em] text-ink">KRISHNA</span>
+          <span className="mt-1 block font-mono text-[9px] font-medium tracking-[0.18em] text-muted">INTELLI</span>
         </span>
       ) : null}
     </span>

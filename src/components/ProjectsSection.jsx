@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Database, ExternalLink, Github, ShieldAlert, Terminal } from 'lucide-react';
+import { Cpu, Database, ExternalLink, Github, Terminal } from 'lucide-react';
 import { PROJECTS, resolveText } from '../data/portfolio.js';
 import { SectionHeader } from './SectionHeader.jsx';
 
 const CATEGORY_ICON = {
-  startup: ShieldAlert,
-  web: Terminal,
+  intelli: Cpu,
   ai: Database,
 };
 
@@ -106,11 +105,7 @@ export function ProjectsSection({ lang, copy }) {
                     <span>{copy.projects.visitSite}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                ) : (
-                  <span className="inline-flex items-center rounded-xl border border-white/10 bg-elevated/50 px-3.5 py-2 font-mono text-xs text-muted">
-                    {copy.projects.privateVenture}
-                  </span>
-                )}
+                ) : null}
 
                 {project.repoUrl ? (
                   <a

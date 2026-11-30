@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, CheckCircle2, Shield, Terminal } from 'lucide-react';
+import { ArrowDownRight, CheckCircle2, Cpu, Terminal } from 'lucide-react';
 import { BrandLogo } from './BrandLogo.jsx';
 import { SITE_META } from '../data/portfolio.js';
 import { SVG_CARD_MAP } from '../data/svgAssets.js';
@@ -125,8 +125,8 @@ export function HeroSection({ lang, copy, viewMode, onOpenTerminal }) {
               className="mt-6 flex flex-wrap items-center gap-2.5"
             >
               <span className="inline-flex items-center gap-2 rounded-full border border-cyber/40 bg-elevated/90 px-3.5 py-1.5 font-mono text-xs text-ink">
-                <Shield className="h-3.5 w-3.5 text-crimson" />
-                {copy.hero.founderBadge}
+                <Cpu className="h-3.5 w-3.5 text-crimson" />
+                {copy.hero.badge}
               </span>
               <a
                 href="https://github.com/spidertox"
@@ -167,8 +167,8 @@ export function HeroSection({ lang, copy, viewMode, onOpenTerminal }) {
               transition={{ duration: 0.45, delay: 0.44 }}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-muted"
             >
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Building in public</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Mobile-first workflow</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Open source on GitHub</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Built from a phone</span>
             </motion.div>
           </div>
 

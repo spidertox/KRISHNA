@@ -5,7 +5,6 @@ import test from 'node:test';
 import {
   PROJECTS,
   SITE_META,
-  SNAPSHOT_DATA,
   SOCIAL_LINKS,
   SUPPORTED_LANGS,
   TECH_STACK,
@@ -36,7 +35,9 @@ test('language normalization and bilingual copy parity', () => {
 });
 
 test('projects, stack, and social links contain valid content', () => {
-  assert.equal(PROJECTS.length, 3);
+  assert.equal(PROJECTS.length, 7);
+  const intelliProjects = PROJECTS.filter((p) => p.category === 'intelli');
+  assert.equal(intelliProjects.length, 6);
   for (const project of PROJECTS) {
     assert.ok(resolveText(project.name, 'en'));
     assert.ok(resolveText(project.name, 'hi'));
@@ -44,6 +45,9 @@ test('projects, stack, and social links contain valid content', () => {
     assert.ok(resolveText(project.summary, 'hi'));
     if (project.url) {
       assert.match(project.url, /^https:\/\//);
+    }
+    if (project.repoUrl) {
+      assert.match(project.repoUrl, /^https:\/\/github\.com\/spidertox\//);
     }
   }
 
@@ -53,8 +57,20 @@ test('projects, stack, and social links contain valid content', () => {
     assert.match(link.url, /^https:\/\//);
     assert.ok(link.handle.length > 0);
   }
-  assert.equal(SNAPSHOT_DATA.bucketsCount, '6');
-  assert.equal(SNAPSHOT_DATA.bucketSize, '1.56 TB');
+});
+
+test('brand is KRISHNA everywhere and old VANSH copy is gone', () => {
+  assert.equal(SITE_META.name, 'KRISHNA');
+  assert.ok(!JSON.stringify(PROJECTS).includes('VANSH'));
+  assert.ok(!JSON.stringify(PROJECTS).includes('Dr. Penguin'));
+
+  for (const lang of SUPPORTED_LANGS) {
+    const copy = getPortfolioCopy(lang);
+    const flat = JSON.stringify(copy);
+    assert.ok(flat.includes('KRISHNA'));
+    assert.ok(!flat.includes('VANSH'));
+    assert.ok(!flat.includes('Dr. Penguin'));
+  }
 });
 
 test('terminal command interpreter handles built-in commands cleanly', () => {
@@ -62,7 +78,7 @@ test('terminal command interpreter handles built-in commands cleanly', () => {
   assert.ok(help.lines.some((line) => line.includes('whoami')));
 
   const whoami = executeTerminalCommand('whoami', 'hi');
-  assert.ok(whoami.lines[0].includes('VANSH'));
+  assert.ok(whoami.lines[0].includes('KRISHNA'));
   assert.deepEqual(whoami.action, { type: 'scroll', payload: 'intro' });
 
   const switchHi = executeTerminalCommand('lang hi', 'en');
@@ -94,7 +110,6 @@ test('README SVG assets exist and are valid SVG documents', () => {
     'about-life.svg',
     'about-life.hi.svg',
     'stack.svg',
-    'id-dashboard.svg',
     'connect.svg',
     'connect.hi.svg',
   ];

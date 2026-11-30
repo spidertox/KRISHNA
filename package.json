@@ -1,9 +1,9 @@
 {
-  "name": "vansh-portfolio",
+  "name": "krishna-portfolio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Single-page hacker-terminal profile site for VANSH (aka KRISHNA), founder of Dr. Penguin.",
+  "description": "Single-page hacker-terminal profile site for KRISHNA, creator of Intelli.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -5,7 +5,6 @@ import { AmbientGrid } from './components/AmbientGrid.jsx';
 import { ConnectSection } from './components/ConnectSection.jsx';
 import { Footer } from './components/Footer.jsx';
 import { HeroSection } from './components/HeroSection.jsx';
-import { IdentitySection } from './components/IdentitySection.jsx';
 import { Navbar } from './components/Navbar.jsx';
 import { ProjectsSection } from './components/ProjectsSection.jsx';
 import { StackSection } from './components/StackSection.jsx';
@@ -16,7 +15,7 @@ function getInitialLang() {
   try {
     const urlLang = new URLSearchParams(window.location.search).get('lang');
     if (urlLang === 'en' || urlLang === 'hi') return urlLang;
-    const saved = window.localStorage.getItem('vansh-portfolio-lang');
+    const saved = window.localStorage.getItem('krishna-portfolio-lang');
     return normalizeLang(saved);
   } catch {
     return 'en';
@@ -34,7 +33,7 @@ export function App() {
     document.documentElement.lang = lang;
     document.title = copy.pageTitle;
     try {
-      window.localStorage.setItem('vansh-portfolio-lang', lang);
+      window.localStorage.setItem('krishna-portfolio-lang', lang);
     } catch {
       // Ignore storage access failures in strict privacy environments.
     }
@@ -77,7 +76,6 @@ export function App() {
           <AboutSection lang={lang} copy={copy} viewMode={viewMode} />
           <StackSection lang={lang} copy={copy} viewMode={viewMode} />
           <ProjectsSection lang={lang} copy={copy} />
-          <IdentitySection lang={lang} copy={copy} viewMode={viewMode} />
           <ConnectSection lang={lang} copy={copy} viewMode={viewMode} />
         </main>
 

@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bot, ChevronLeft, ChevronRight, Code2, Gamepad2, ShieldCheck, Smartphone, Terminal } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Code2, Cpu, Globe, Package, Smartphone, Terminal } from 'lucide-react';
 import { SVG_CARD_MAP } from '../data/svgAssets.js';
 import { SectionHeader } from './SectionHeader.jsx';
 import { SvgCardFrame } from './SvgCardFrame.jsx';
 
 const BUILD_ICONS = {
-  web: Code2,
-  bots: Bot,
-  security: ShieldCheck,
-  mobile: Smartphone,
+  android: Smartphone,
+  vscode: Code2,
+  browser: Globe,
+  platform: Package,
 };
 
-const LIFE_ICONS = {
-  gaming: Gamepad2,
-  bots: Bot,
-  'mobile-coding': Terminal,
+const SLIDE_ICONS = {
+  kotlin: Code2,
+  bridge: Terminal,
+  linux: Cpu,
 };
 
 export function AboutSection({ lang, copy, viewMode }) {
@@ -32,7 +32,7 @@ export function AboutSection({ lang, copy, viewMode }) {
   }, [paused, slides.length, viewMode]);
 
   const currentSlide = slides[slideIndex] ?? slides[0];
-  const SlideIcon = LIFE_ICONS[currentSlide.id] ?? Gamepad2;
+  const SlideIcon = SLIDE_ICONS[currentSlide.id] ?? Terminal;
 
   const stepSlide = (delta) => {
     setSlideIndex((prev) => (prev + delta + slides.length) % slides.length);

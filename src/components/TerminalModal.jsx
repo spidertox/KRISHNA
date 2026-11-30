@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Terminal, X } from 'lucide-react';
 import { autocompleteCommand, executeTerminalCommand } from '../utils/terminalCommands.js';
 
-const QUICK_COMMANDS = ['help', 'whoami', 'projects', 'stack', 'snapshot', 'connect'];
+const QUICK_COMMANDS = ['help', 'whoami', 'projects', 'stack', 'connect'];
 
 export function TerminalModal({
   open,

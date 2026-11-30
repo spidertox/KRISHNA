@@ -7,7 +7,7 @@ export function Footer({ copy }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="space-y-1">
           <p className="text-ink/90">
-            {SITE_META.name} ({SITE_META.alias}) · {SITE_META.handle}
+            {SITE_META.name} · {SITE_META.handle}
           </p>
           <p>{copy.footer.builtWith}</p>
           <p className="text-[11px] text-muted/80">

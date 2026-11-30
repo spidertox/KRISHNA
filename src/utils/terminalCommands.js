@@ -1,7 +1,6 @@
 import {
   PROJECTS,
   SITE_META,
-  SNAPSHOT_DATA,
   SOCIAL_LINKS,
   TECH_STACK,
   getPortfolioCopy,
@@ -15,13 +14,13 @@ export const AVAILABLE_COMMANDS = [
   'about',
   'stack',
   'projects',
-  'snapshot',
   'connect',
   'lang en',
   'lang hi',
   'mode svg',
   'mode interactive',
   'open github',
+  'open intelli',
   'open hf',
   'open ig',
   'open kr30',
@@ -34,12 +33,14 @@ const LINK_ALIASES = {
   instagram: 'https://www.instagram.com/vansh.rtx/',
   gh: 'https://github.com/spidertox',
   github: 'https://github.com/spidertox',
+  intelli: 'https://github.com/spidertox/Intelli',
+  vscode: 'https://github.com/spidertox/Intelli-vscode-extension',
   hf: 'https://huggingface.co/Krishnaaslxy',
   huggingface: 'https://huggingface.co/Krishnaaslxy',
   kr30: 'https://huggingface.co/buckets/Krishnaaslxy/KR30-k',
   'kr30-k': 'https://huggingface.co/buckets/Krishnaaslxy/KR30-k',
-  site: 'https://spidertox.github.io/Vansh/',
-  website: 'https://spidertox.github.io/Vansh/',
+  site: 'https://spidertox.github.io/KRISHNA/',
+  website: 'https://spidertox.github.io/KRISHNA/',
 };
 
 /**
@@ -67,27 +68,25 @@ export function executeTerminalCommand(rawInput, lang = 'en') {
             ? [
                 'उपलब्ध कमांड्स:',
                 '  whoami            प्रोफ़ाइल सारांश और मिशन देखें',
-                '  about             क्षमताएँ और खाली समय की रुचियाँ',
+                '  about             जो मैं बनाता हूँ और Intelli के अंदर क्या है',
                 '  stack             टेक स्टैक सूची देखें',
                 '  projects          प्रोजेक्ट्स और लिंक्स देखें',
-                '  snapshot          Hugging Face बकेट स्नैपशॉट',
                 '  connect           सोशल और संपर्क हैंडल्स',
                 '  lang <en|hi>      भाषा बदलें (English / हिन्दी)',
                 '  mode <svg|interactive>  कार्ड व्यू मोड बदलें',
-                '  open <github|hf|ig|kr30>  बाहरी लिंक खोलें',
+                '  open <github|intelli|hf|ig|kr30>  बाहरी लिंक खोलें',
                 '  clear / exit      स्क्रीन साफ़ करें या टर्मिनल बंद करें',
               ]
             : [
                 'Available commands:',
                 '  whoami            Show profile identity & mission',
-                '  about             Show capabilities & off-the-clock slides',
+                '  about             Show what I build & what runs inside Intelli',
                 '  stack             List technologies in stack',
                 '  projects          List projects & jump to section',
-                '  snapshot          Show dated Hugging Face snapshot',
                 '  connect           Show social handles & jump to section',
                 '  lang <en|hi>      Switch language (English / हिन्दी)',
                 '  mode <svg|interactive>  Switch presentation mode',
-                '  open <github|hf|ig|kr30>  Open external URL',
+                '  open <github|intelli|hf|ig|kr30>  Open external URL',
                 '  clear / exit      Clear output or close terminal',
               ],
       };
@@ -95,8 +94,8 @@ export function executeTerminalCommand(rawInput, lang = 'en') {
     case 'whoami':
       return {
         lines: [
-          `${SITE_META.name} (${SITE_META.alias}) · ${SITE_META.handle}`,
-          `${copy.hero.founderBadge}`,
+          `${SITE_META.name} · ${SITE_META.handle}`,
+          `${copy.hero.badge}`,
           copy.hero.tagline,
         ],
         action: { type: 'scroll', payload: 'intro' },
@@ -115,9 +114,10 @@ export function executeTerminalCommand(rawInput, lang = 'en') {
       return {
         lines: [
           `[${copy.stack.sectionTitle}]`,
-          `  frontend: ${TECH_STACK.filter((t) => t.category === 'frontend').map((t) => t.name).join(', ')}`,
-          `  backend:  ${TECH_STACK.filter((t) => t.category === 'backend').map((t) => t.name).join(', ')}`,
-          `  tools:    ${TECH_STACK.filter((t) => t.category === 'tools').map((t) => t.name).join(', ')}`,
+          ...['frontend', 'app', 'tools'].map(
+            (cat) =>
+              `  ${cat.padEnd(9)}: ${TECH_STACK.filter((t) => t.category === cat).map((t) => t.name).join(', ')}`
+          ),
         ],
         action: { type: 'scroll', payload: 'stack' },
       };
@@ -129,18 +129,6 @@ export function executeTerminalCommand(rawInput, lang = 'en') {
             `  • ${resolveText(p.name, safeLang)} [${resolveText(p.status, safeLang)}] — ${resolveText(p.summary, safeLang)}`
         ),
         action: { type: 'scroll', payload: 'projects' },
-      };
-
-    case 'snapshot':
-    case 'id':
-      return {
-        lines: [
-          `${copy.identity.cardOrg} · ${copy.identity.cardRole} (${SITE_META.handle})`,
-          `Hugging Face (${SNAPSHOT_DATA.account}) · checked ${SNAPSHOT_DATA.checkedDate}`,
-          `  • ${SNAPSHOT_DATA.bucketsCount} ${copy.identity.bucketsLabel}`,
-          `  • ${SNAPSHOT_DATA.bucketName}: ${SNAPSHOT_DATA.bucketSize} (${SNAPSHOT_DATA.bucketFiles} files)`,
-        ],
-        action: { type: 'scroll', payload: 'identity' },
       };
 
     case 'connect':
@@ -186,7 +174,7 @@ export function executeTerminalCommand(rawInput, lang = 'en') {
         };
       }
       return {
-        lines: ['Usage: open <github|hf|ig|kr30|website>'],
+        lines: ['Usage: open <github|intelli|hf|ig|kr30|website>'],
       };
     }
 

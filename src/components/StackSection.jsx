@@ -22,7 +22,7 @@ export function StackSection({ lang, copy, viewMode }) {
 
   const groupedTech = useMemo(() => {
     const categories =
-      activeFilter === 'all' ? ['frontend', 'backend', 'tools'] : [activeFilter];
+      activeFilter === 'all' ? ['frontend', 'app', 'tools'] : [activeFilter];
     return categories.map((cat) => ({
       id: cat,
       label: copy.stack.categoryLabels[cat],
