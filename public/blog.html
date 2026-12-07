@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog · KRISHNA (@spidertox) — Sab Kuch Mere Baare Me</title>
+    <meta
+      name="description"
+      content="KRISHNA (@spidertox) ka dedicated Hinglish dev blog: mobile-first coding journey, Intelli AI, VS Code extension, Bharat Browser, Laya, Arya, TRACEON, village portals aur KR30-k."
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Blog · KRISHNA (@spidertox) — Sab Kuch Mere Baare Me" />
+    <meta
+      property="og:description"
+      content="Built from a phone — KRISHNA ki poori coding journey aur saare open-source projects ek alag Hinglish blog page par."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --canvas: #070b16;
+        --panel: #0c1325;
+        --elevated: #0e1730;
+        --ink: #eef2ff;
+        --muted: #8f9bbd;
+        --cyber: #247bff;
+        --crimson: #ff354f;
+        --emerald: #34d399;
+        --amber: #ffd21e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--canvas);
+        color: var(--ink);
+        color-scheme: dark;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+        background-color: var(--canvas);
+        color: var(--ink);
+        line-height: 1.75;
+        overflow-x: hidden;
+      }
+
+      .font-display {
+        font-family: 'Space Grotesk', 'Noto Sans Devanagari', system-ui, sans-serif;
+      }
+
+      .font-mono {
+        font-family: 'JetBrains Mono', 'Noto Sans Devanagari', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .bg-dot-matrix {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: radial-gradient(rgba(157, 180, 255, 0.15) 1.1px, transparent 1.1px);
+        background-size: 22px 22px;
+        opacity: 0.85;
+      }
+
+      .glow-orb {
+        position: fixed;
+        border-radius: 9999px;
+        filter: blur(78px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .glow-orb-1 {
+        top: -150px;
+        left: 6%;
+        width: 440px;
+        height: 440px;
+        background: radial-gradient(circle, rgba(36, 123, 255, 0.18), transparent 70%);
+      }
+
+      .glow-orb-2 {
+        bottom: -140px;
+        right: -110px;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(255, 53, 79, 0.14), transparent 70%);
+      }
+
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--cyber), var(--crimson));
+        transition: width 70ms linear;
+      }
+
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(7, 11, 22, 0.88);
+        backdrop-filter: blur(18px);
+      }
+
+      .shell {
+        position: relative;
+        z-index: 10;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .shell {
+          padding: 0 1.5rem;
+        }
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .brand-sub {
+        display: block;
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.48rem 0.88rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(14, 23, 48, 0.85);
+        color: var(--ink);
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 150ms ease, background 150ms ease, opacity 150ms ease;
+      }
+
+      .btn:hover {
+        border-color: rgba(36, 123, 255, 0.72);
+        background: rgba(14, 23, 48, 1);
+      }
+
+      .btn-primary {
+        border: none;
+        background: linear-gradient(90deg, var(--cyber), var(--crimson));
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.93;
+      }
+
+      .mobile-toc {
+        display: flex;
+        gap: 0.45rem;
+        overflow-x: auto;
+        padding: 0.65rem 0 0.2rem;
+        scrollbar-width: none;
+      }
+
+      .mobile-toc::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .mobile-toc {
+          display: none;
+        }
+      }
+
+      .mobile-toc a {
+        white-space: nowrap;
+        padding: 0.34rem 0.7rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(12, 19, 37, 0.85);
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-decoration: none;
+      }
+
+      .mobile-toc a.active {
+        border-color: var(--cyber);
+        background: rgba(36, 123, 255, 0.2);
+        color: var(--ink);
+      }
+
+      .blog-layout {
+        display: grid;
+        gap: 1.75rem;
+        margin-top: 1.75rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1024px) {
+        .blog-layout {
+          grid-template-columns: 270px minmax(0, 1fr);
+        }
+      }
+
+      aside.sidebar {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        aside.sidebar {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          position: sticky;
+          top: 5rem;
+        }
+      }
+
+      .card-hairline {
+        position: relative;
+        background: linear-gradient(145deg, rgba(17, 27, 51, 0.92), rgba(10, 17, 34, 0.88));
+        border: 1px solid rgba(165, 182, 230, 0.16);
+        box-shadow: 0 20px 56px -32px rgba(0, 0, 0, 0.75);
+        border-radius: 1.4rem;
+      }
+
+      .card-hairline::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(36, 123, 255, 0.52), rgba(255, 53, 79, 0.48));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.72;
+      }
+
+      .sidebar-card {
+        padding: 1.15rem;
+      }
+
+      .toc-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-top: 0.75rem;
+      }
+
+      .toc-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.44rem 0.65rem;
+        border-radius: 0.6rem;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-size: 0.75rem;
+        text-decoration: none;
+        transition: all 150ms ease;
+      }
+
+      .toc-link:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+      }
+
+      .toc-link.active {
+        border-color: rgba(36, 123, 255, 0.45);
+        background: rgba(36, 123, 255, 0.14);
+        color: var(--ink);
+      }
+
+      .toc-num {
+        color: var(--crimson);
+        font-size: 0.68rem;
+      }
+
+      .article-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .hero-card {
+        padding: 1.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero-card {
+          padding: 2.35rem;
+        }
+      }
+
+      .eyebrow {
+        margin: 0 0 0.55rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        color: var(--cyber);
+        text-transform: uppercase;
+      }
+
+      h1.article-title {
+        margin: 0;
+        font-size: clamp(1.95rem, 4.5vw, 3.1rem);
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+      }
+
+      .title-accent {
+        background: linear-gradient(90deg, #eef2ff 20%, #7cb0ff 70%, #ff7a8c 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 1rem 0 0;
+        color: rgba(238, 242, 255, 0.9);
+        font-size: 1.02rem;
+        max-width: 68ch;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.25rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.32rem 0.72rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(14, 23, 48, 0.85);
+        font-size: 0.73rem;
+        color: var(--ink);
+      }
+
+      .pill-cyber {
+        border-color: rgba(36, 123, 255, 0.45);
+        color: #b8d3ff;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .stats-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .stat-box {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.95rem;
+        background: rgba(7, 11, 22, 0.75);
+        padding: 0.85rem 0.95rem;
+      }
+
+      .stat-val {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .stat-lbl {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.71rem;
+        color: var(--muted);
+      }
+
+      section.chapter {
+        scroll-margin-top: 5.5rem;
+        padding: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        section.chapter {
+          padding: 2.1rem;
+        }
+      }
+
+      h2.chapter-title {
+        margin: 0 0 1rem;
+        font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+        line-height: 1.25;
+      }
+
+      h3.sub-title {
+        margin: 1.35rem 0 0.55rem;
+        font-size: 1.08rem;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0.75rem 0;
+        color: rgba(238, 242, 255, 0.88);
+        max-width: 72ch;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      blockquote.quote {
+        margin: 1.2rem 0;
+        padding: 0.9rem 1.15rem;
+        border-left: 3px solid var(--crimson);
+        border-radius: 0 0.85rem 0.85rem 0;
+        background: rgba(14, 23, 48, 0.7);
+        color: var(--ink);
+      }
+
+      .cmd-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.48rem 0.78rem;
+        border-radius: 0.65rem;
+        background: rgba(7, 11, 22, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      .cmd-prompt {
+        color: var(--crimson);
+        font-weight: 700;
+      }
+
+      .copy-mini {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(14, 23, 48, 0.85);
+        color: var(--muted);
+        border-radius: 0.45rem;
+        padding: 0.22rem 0.52rem;
+        font-size: 0.68rem;
+        cursor: pointer;
+      }
+
+      .copy-mini:hover {
+        color: var(--ink);
+        border-color: rgba(36, 123, 255, 0.7);
+      }
+
+      pre.terminal-box {
+        margin: 0.9rem 0;
+        padding: 1rem 1.1rem;
+        border-radius: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        background: #060913;
+        overflow-x: auto;
+        font-size: 0.78rem;
+        line-height: 1.65;
+        color: #9dc2ff;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      }
+
+      code.inline {
+        padding: 0.12rem 0.4rem;
+        border-radius: 0.38rem;
+        background: rgba(36, 123, 255, 0.14);
+        border: 1px solid rgba(36, 123, 255, 0.25);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em;
+        color: #b8d3ff;
+      }
+
+      .two-col {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 768px) {
+        .two-col {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .three-col {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 768px) {
+        .three-col {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .inner-box {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.05rem;
+        background: rgba(14, 23, 48, 0.62);
+        padding: 1.05rem;
+      }
+
+      ul.clean-list {
+        margin: 0.7rem 0;
+        padding-left: 1.15rem;
+        color: rgba(238, 242, 255, 0.88);
+      }
+
+      ul.clean-list li {
+        margin: 0.45rem 0;
+      }
+
+      .filter-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 1rem 0 1.2rem;
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.42rem;
+      }
+
+      .filter-btn {
+        padding: 0.4rem 0.78rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 0.74rem;
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+
+      .filter-btn[aria-pressed='true'] {
+        border-color: var(--cyber);
+        background: rgba(36, 123, 255, 0.22);
+        color: var(--ink);
+      }
+
+      .search-input {
+        width: 100%;
+        max-width: 260px;
+        padding: 0.46rem 0.82rem;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(7, 11, 22, 0.88);
+        color: var(--ink);
+        font-size: 0.77rem;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: var(--cyber);
+      }
+
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 1.2rem;
+        background: rgba(14, 23, 48, 0.58);
+        padding: 1.15rem;
+        transition: border-color 180ms ease, transform 180ms ease;
+      }
+
+      .project-card:hover {
+        border-color: rgba(36, 123, 255, 0.55);
+        transform: translateY(-2px);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.38rem;
+      }
+
+      .tag {
+        padding: 0.18rem 0.52rem;
+        border-radius: 0.48rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(7, 11, 22, 0.72);
+        font-size: 0.68rem;
+        color: rgba(238, 242, 255, 0.85);
+      }
+
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        z-index: 70;
+        padding: 0.65rem 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+        background: rgba(12, 19, 37, 0.96);
+        color: var(--emerald);
+        font-size: 0.78rem;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        position: relative;
+        z-index: 10;
+        margin-top: 3.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(12, 19, 37, 0.68);
+        padding: 1.75rem 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="bg-dot-matrix" aria-hidden="true"></div>
+    <div class="glow-orb glow-orb-1" aria-hidden="true"></div>
+    <div class="glow-orb glow-orb-2" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="shell">
+        <div class="topbar-inner">
+          <a href="#top" class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="bgGrad" x1="5" y1="3" x2="35" y2="37" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#79A9FF" />
+                  <stop offset="1" stop-color="#3D63F5" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#bgGrad)" />
+              <path d="M10 11.5h5.3L20 26l4.7-14.5H30L21.8 30h-3.6L10 11.5Z" fill="white" />
+              <circle cx="30" cy="10" r="3" fill="#FFB8C0" />
+            </svg>
+            <span>
+              <span class="brand-title font-display">KRISHNA</span>
+              <span class="brand-sub font-mono">BLOG // @SPIDERTOX</span>
+            </span>
+          </a>
+
+          <div class="top-actions font-mono">
+            <a href="./" class="btn">← Portfolio</a>
+            <a href="https://github.com/spidertox" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <nav class="mobile-toc font-mono" aria-label="Blog chapters">
+          <a href="#about-me" data-toc="about-me">01 · Mere Baare Me</a>
+          <a href="#stack" data-toc="stack">02 · Stack &amp; Mindset</a>
+          <a href="#intelli" data-toc="intelli">03 · Intelli AI</a>
+          <a href="#ecosystem" data-toc="ecosystem">04 · Ecosystem</a>
+          <a href="#india-android" data-toc="india-android">05 · Bharat &amp; Apps</a>
+          <a href="#catalog" data-toc="catalog">06 · Project Catalog</a>
+          <a href="#connect" data-toc="connect">07 · Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="shell">
+      <div class="blog-layout">
+        <!-- STICKY AUTHOR + TOC SIDEBAR (DESKTOP) -->
+        <aside class="sidebar">
+          <div class="card-hairline sidebar-card">
+            <div class="font-mono" style="font-size: 0.72rem; color: var(--cyber)">AUTHOR // @SPIDERTOX</div>
+            <div class="font-display" style="margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700">
+              KRISHNA
+            </div>
+            <p class="muted" style="margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.55">
+              Creator of Intelli. Android, Go, React aur Termux mobile-first builder.
+            </p>
+            <div class="pill-row" style="margin-top: 0.8rem">
+              <span class="pill pill-cyber font-mono">Built from a phone</span>
+            </div>
+          </div>
+
+          <div class="card-hairline sidebar-card">
+            <div class="font-mono" style="font-size: 0.72rem; color: var(--muted)">ON THIS PAGE</div>
+            <nav class="toc-list font-mono" aria-label="Table of contents">
+              <a class="toc-link active" href="#about-me" data-toc="about-me">
+                <span class="toc-num">01</span><span>Mere Baare Me</span>
+              </a>
+              <a class="toc-link" href="#stack" data-toc="stack">
+                <span class="toc-num">02</span><span>Stack &amp; Mindset</span>
+              </a>
+              <a class="toc-link" href="#intelli" data-toc="intelli">
+                <span class="toc-num">03</span><span>Intelli AI (ai.intelli)</span>
+              </a>
+              <a class="toc-link" href="#ecosystem" data-toc="ecosystem">
+                <span class="toc-num">04</span><span>Intelli Ecosystem</span>
+              </a>
+              <a class="toc-link" href="#india-android" data-toc="india-android">
+                <span class="toc-num">05</span><span>Bharat &amp; Android Apps</span>
+              </a>
+              <a class="toc-link" href="#catalog" data-toc="catalog">
+                <span class="toc-num">06</span><span>All Projects + KR30-k</span>
+              </a>
+              <a class="toc-link" href="#connect" data-toc="connect">
+                <span class="toc-num">07</span><span>Connect</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- MAIN BLOG ARTICLE COLUMN -->
+        <div class="article-stack">
+          <!-- HERO -->
+          <article class="card-hairline hero-card">
+            <p class="eyebrow font-mono">DEV BLOG // SAB KUCH MERE BAARE ME · 07 DEC 2026</p>
+            <h1 class="article-title font-display">
+              <span class="title-accent">Ek Phone, Ek Linux Shell</span> aur Mere Saare Projects Ki Poori Kahani
+            </h1>
+            <p class="lead">
+              Main <strong style="color: #fff">KRISHNA (@spidertox)</strong> hoon. Yeh mera dedicated blog page hai —
+              yahan maine apni <strong style="color: #fff">"Built from a phone"</strong> coding journey,
+              <strong style="color: #fff">Intelli AI</strong> ka under-the-hood architecture, aur GitHub se Hugging Face
+              tak ke mere saare projects ko ek jagah Hinglish me likha hai.
+            </p>
+
+            <div class="pill-row font-mono">
+              <span class="pill pill-cyber">Hinglish Long-Form</span>
+              <span class="pill">~10 min read</span>
+              <span class="pill">Open Source · GPLv3</span>
+            </div>
+
+            <div class="stats-grid font-mono">
+              <div class="stat-box">
+                <span class="stat-val" style="color: var(--cyber)">27</span>
+                <span class="stat-lbl">Public GitHub Repos</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" style="color: var(--crimson)">10</span>
+                <span class="stat-lbl">Built-in Intelli MCPs</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" style="color: var(--emerald)">8</span>
+                <span class="stat-lbl">Signed Mini Apps</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" style="color: var(--amber)">1.56 TB</span>
+                <span class="stat-lbl">KR30-k Bucket</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 1: MERE BAARE ME -->
+          <section id="about-me" class="card-hairline chapter">
+            <p class="eyebrow font-mono">01 // WHOAMI — MERE BAARE ME</p>
+            <h2 class="chapter-title font-display">Kaun Hoon Main aur Phone Se Coding Kyun?</h2>
+
+            <div class="cmd-bar font-mono">
+              <span><span class="cmd-prompt">$</span> whoami &amp;&amp; cat mission.txt</span>
+              <button type="button" class="copy-mini font-mono" data-copy="whoami && cat mission.txt">Copy</button>
+            </div>
+            <pre class="terminal-box font-mono">KRISHNA — @spidertox (GitHub) | @vansh.rtx (Instagram) | @Krishnaaslxy (Hugging Face)
+MISSION: Intelli — a full coding environment in your pocket.
+WORKFLOW: Android + Termux ARM64 Linux + GitHub Actions CI/CD</pre>
+
+            <p>
+              Log aksar hairan hote hain jab dekhte hain ki mere portfolio par likha hai:
+              <strong style="color: #fff">"Built from a phone."</strong> Sach bolun toh iski shuruat necessity aur
+              curiosity dono se hui. Har waqt laptop ya desk ke paas baithna possible nahi hota — lekin Android phone
+              hamesha jeb me rehta hai.
+            </p>
+            <p>
+              Jab maine <code class="inline">Termux</code> aur on-device Linux userland ko apna daily environment banaya,
+              tab 6-inch ki screen sirf videos dekhne ya scroll karne ki device nahi rahi — woh mera full engineering
+              workstation ban gayi. Code likhna, local servers test karna, Git commits push karna, aur GitHub Actions ke
+              through Android APKs &amp; static sites ship karna — sab mobile-first workflow ka hissa ban gaya.
+            </p>
+
+            <blockquote class="quote">
+              "Agar koi tool mere khud ke phone workflow me slow, broken ya cluttered lagta hai, toh main complain karne
+              ke bajay use khud build karke fix karta hoon. Intelli bhi isi frustration se paida hua."
+            </blockquote>
+          </section>
+
+          <!-- CHAPTER 2: STACK & MINDSET -->
+          <section id="stack" class="card-hairline chapter">
+            <p class="eyebrow font-mono">02 // STACK &amp; ENGINEERING MINDSET</p>
+            <h2 class="chapter-title font-display">Meri Philosophy aur Tech Stack</h2>
+
+            <div class="two-col">
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">Teen Core Principles</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #fff">Real Mobile UX:</strong> Desktop UI ko chhoti screen par zabardasti
+                    squeeze karne ke bajay mobile-friendly patterns banana — jaise file-folded diffs aur swipe actions.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Privacy &amp; Local-First:</strong> Zero ads, zero tracking analytics,
+                    <code class="inline">AES-256-GCM</code> hardware Keystore vaults, aur local
+                    <code class="inline">Room</code> databases.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Radical Honesty:</strong> Jo builds production-tested hain woh live
+                    ship hoti hain; aur jo early v0.2/v0.5 ya CI-only stage me hain (jaise
+                    <code class="inline">Arya</code> ya <code class="inline">TRACEON</code>), unki current status
+                    README me saaf likhi hoti hai.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">Technologies Jo Main Use Karta Hoon</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #9dc2ff">Android &amp; Native:</strong> Kotlin, Jetpack Compose, Material 3,
+                    Room, Hilt, Media3, MapLibre, Go (<code class="inline">agy_ide_bridge</code>), Java &amp; Android
+                    NDK.
+                  </li>
+                  <li>
+                    <strong style="color: #9dc2ff">Web &amp; Extensions:</strong> React, Vite, Tailwind CSS, Framer
+                    Motion, TypeScript, JavaScript, Leaflet, Chrome Extension APIs.
+                  </li>
+                  <li>
+                    <strong style="color: #9dc2ff">Linux &amp; Shipping:</strong> Patched ARM64 Termux userland, Git,
+                    GitHub Actions CI/CD, GitHub Pages, Vercel serverless functions.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHAPTER 3: INTELLI DEEP DIVE -->
+          <section id="intelli" class="card-hairline chapter">
+            <p class="eyebrow font-mono">03 // FLAGSHIP PROJECT — INTELLI AI</p>
+            <h2 class="chapter-title font-display">Intelli: Jeb Me Poora AI Coding Workspace Kaise Banaya</h2>
+
+            <p>
+              Travel karte waqt jab aap phone par SSH client kholkar <strong style="color: #fff">Claude Code</strong> ya
+              <strong style="color: #fff">Codex</strong> chalate ho, toh experience toot jaata hai — long outputs
+              truncate ho jaate hain, ANSI escape codes bigad jaate hain, aur tool approvals, thinking blocks ya file
+              diffs dekhne ka koi structured UI nahi milta.
+            </p>
+            <p>
+              Isi problem ko solve karne ke liye maine <strong style="color: #fff">Intelli</strong>
+              (<code class="inline">GPLv3</code>) banaya — ek hi Android app jo <strong style="color: #fff">Antigravity,
+              Claude Code, OpenCode aur Codex</strong> agents ke saath ek real Linux terminal, code editor, aur ek
+              agent-controlled browser ek saath deta hai.
+            </p>
+
+            <div class="three-col" style="margin-top: 1.15rem">
+              <div class="inner-box">
+                <div class="font-mono" style="font-size: 0.74rem; color: var(--cyber); margin-bottom: 0.4rem">
+                  NO-ROOT LINUX &amp; ai.intelli
+                </div>
+                <p style="margin: 0; font-size: 0.89rem">
+                  Patched ARM64 Termux userland bina slow <code class="inline">proot</code> ke.
+                  <strong style="color: #fff">v2.0.0</strong> me <code class="inline">com.termux</code> se nikal kar
+                  apni ID <code class="inline">ai.intelli</code> par shift hua — dono exactly 10 characters ki hain,
+                  isliye install ke waqt byte-for-byte path rewrite ho jaata hai!
+                </p>
+              </div>
+
+              <div class="inner-box">
+                <div class="font-mono" style="font-size: 0.74rem; color: var(--cyber); margin-bottom: 0.4rem">
+                  GO BRIDGE (agy_ide_bridge)
+                </div>
+                <p style="margin: 0; font-size: 0.89rem">
+                  Screen text scrape karne ke bajay custom Go bridge agent CLIs ko launch karke
+                  <code class="inline">gRPC/WebSockets</code> ke zariye structured JSON
+                  (<code class="inline">stream-json</code>) Jetpack Compose UI tak bhejta hai — live prompt-cache
+                  timers aur context meters ke saath.
+                </p>
+              </div>
+
+              <div class="inner-box">
+                <div class="font-mono" style="font-size: 0.74rem; color: var(--crimson); margin-bottom: 0.4rem">
+                  BUMPY TRAIN UX &amp; VAULT
+                </div>
+                <p style="margin: 0; font-size: 0.89rem">
+                  File-wise folded diffs, one-handed swipe approve/reject, aur community feedback se aaya 5-second Undo
+                  Snackbar. Saari API keys <code class="inline">AES-256-GCM</code> + hardware Keystore wale Private
+                  Space Vault me locked rehti hain.
+                </p>
+              </div>
+            </div>
+
+            <pre class="terminal-box font-mono" style="margin-top: 1.15rem">Jetpack Compose UI  (Folded Diffs · Prompt-Cache Timers · Built-in Browser)
+        ↕  gRPC / WebSockets (structured stream-json)
+Go Bridge           (agy_ide_bridge + 10 Toggleable MCP Servers)
+        ↕  UNIX Sockets &amp; Local Shell
+ARM64 Linux Stack   (ai.intelli + Termux-botstrap + Termux:API + Termux:X12 GUI)</pre>
+
+            <p class="muted" style="font-size: 0.9rem">
+              <strong style="color: #fff">Companion Stack &amp; Trade-offs:</strong>
+              <code class="inline">Termux-botstrap</code> CI se <code class="inline">bootstrap-&lt;arch&gt;.zip</code>
+              banata hai, <code class="inline">Termux-api</code> (<code class="inline">ai.intelli.api</code>) hardware
+              APIs deta hai, aur <code class="inline">Termux-x12</code> (<code class="inline">ai.intelli.x12</code>)
+              Linux GUI desktops chalata hai. Limitations clear hain: abhi ARM64-only hai, first-launch bootstrap me
+              kuch minutes lagte hain, aur heavy local compiles battery drain badhate hain.
+            </p>
+          </section>
+
+          <!-- CHAPTER 4: INTELLI ECOSYSTEM -->
+          <section id="ecosystem" class="card-hairline chapter">
+            <p class="eyebrow font-mono">04 // CROSS-DEVICE ECOSYSTEM</p>
+            <h2 class="chapter-title font-display">VS Code, Browser Bridge, Mini Apps, Plugins &amp; Languages</h2>
+
+            <p>
+              Intelli sirf ek phone app tak limited nahi hai — ye 5 open-source repositories ka ek connected ecosystem
+              hai jo desktop aur phone ko saath jorta hai:
+            </p>
+
+            <div class="two-col">
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">VS Code &amp; Chrome Bridge</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #fff">Intelli for VS Code:</strong> TypeScript extension jo Antigravity,
+                    Claude Code, Codex aur OpenCode ko ek shared VS Code sidebar me laati hai.
+                    <strong style="color: #fff">Connect phone</strong> se aapka mobile app unhi desktop agents &amp;
+                    chats par kaam karta hai.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Intelli Browser Bridge:</strong> Chrome Web Store extension
+                    (<code class="inline">kbdjcdlfeoijcchepbldpldeaeijgibi</code>) jo desktop agents ko aapke real
+                    Chrome/Brave/Edge me pages kholne, forms bharne, screenshots lene aur console/network logs padhne
+                    ki power deti hai.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">Mini Apps, Plugins &amp; Languages</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #fff">Intelli Mini Apps:</strong> 8 signed <code class="inline">.agapp</code>
+                    HTML/CSS/JS apps — <em>Showcase, Habits, Pocket Notes, Sky, Gallery, Focus, Dev Toolbox,
+                    Explorer</em> — jo native storage, notifications aur Recents card ke saath chalti hain.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Intelli Plugins:</strong> <code class="inline">rea</code> (Reverse
+                    Engineer Anything + MCP setup), <code class="inline">android-dev</code> (phone par APK builds),
+                    <code class="inline">browser_skill</code>, aur <code class="inline">clippolish</code>.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Intelli Languages:</strong> Community JSON translations jo app ke
+                    andar download aur update hoti hain bina naye APK release ke.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHAPTER 5: INDIA-FIRST & ANDROID APPS -->
+          <section id="india-android" class="card-hairline chapter">
+            <p class="eyebrow font-mono">05 // INDIA-FIRST TECH, APPS &amp; PORTALS</p>
+            <h2 class="chapter-title font-display">Bharat Browser, Native Android Apps &amp; Community Portals</h2>
+
+            <div class="two-col">
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">Bharat Browser &amp; Community Web</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #fff">Bharat Browser:</strong> <em>"Apni Bhasha, Apna Internet"</em> — Free,
+                    ad-free Kotlin + Compose browser: English, Hindi, Bengali, Marathi, Tamil, Telugu (+ Bhojpuri &amp;
+                    Maithili fallback), hardened WebView, 120+ domain <code class="inline">AdBlockEngine</code>,
+                    Government Hub, Student Mode &amp; Farmer Mode.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Belanagar Portal:</strong> Village digital portal (Vercel serverless +
+                    Telegram bot JSON backend).
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Vishwakarma Puja &amp; Bhagat Baba:</strong> React + Vite + Leaflet
+                    event site (17 Sept 2026) aur Hindi PWA havan-samagri checklist app.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="inner-box">
+                <h3 class="sub-title font-display" style="margin-top: 0">Native Kotlin Android Apps</h3>
+                <ul class="clean-list">
+                  <li>
+                    <strong style="color: #fff">Laya:</strong> GPL-3.0 Android 8.0+ Liquid Glass music player — Media3,
+                    InnerTube, synced lyrics, Automix, SMB/WebDAV, Spotify import &amp; Discord RPC.
+                  </li>
+                  <li>
+                    <strong style="color: #fff">Arya &amp; Maya-3D:</strong> Kotlin 2.2 + Material 3 Gemini Live voice
+                    AI apps (Hindi/English/Hinglish real-time voice, Keystore key, zero ads/servers, early v0.2/v0.5 CI
+                    builds).
+                  </li>
+                  <li>
+                    <strong style="color: #fff">TRACEON, RUNNING &amp; Cast:</strong> Local-first Room knowledge graph
+                    (<code class="inline">TRACEON</code>), offline MapLibre GPS running tracker
+                    (<code class="inline">RUNNING</code>), aur Kotlin TV cast app (<code class="inline">Cast</code>).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHAPTER 6: INTERACTIVE CATALOG + KR30-K -->
+          <section id="catalog" class="card-hairline chapter">
+            <p class="eyebrow font-mono">06 // COMPLETE PROJECT CATALOG &amp; KR30-K</p>
+            <h2 class="chapter-title font-display">Saare Projects Explore Karein</h2>
+
+            <p>
+              GitHub par <strong style="color: #fff">@spidertox</strong> ke 27 public repos ke saath-saath Hugging Face
+              par <strong style="color: #fff">@Krishnaaslxy</strong> ke 6 storage buckets hain — jisme
+              <strong style="color: #fff">KR30-k</strong> Moonshot AI ke open-weight <strong style="color: #fff">Kimi
+              K3</strong> model files ki <strong style="color: #fff">1.56 TB (119 files)</strong> copy hold karta hai.
+              Neeche filter ya search karke har project ka link khol sakte hain:
+            </p>
+
+            <div class="filter-toolbar">
+              <div class="filter-pills font-mono" role="group" aria-label="Filter projects">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="intelli" aria-pressed="false">Intelli Stack</button>
+                <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">Android Apps</button>
+                <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">India &amp; Community</button>
+                <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI / Storage</button>
+              </div>
+
+              <input
+                id="projectSearch"
+                type="search"
+                class="search-input font-mono"
+                placeholder="Search project or tech..."
+                aria-label="Search projects"
+              />
+            </div>
+
+            <div id="projectsGrid" class="two-col"></div>
+            <p id="emptyState" class="muted font-mono" style="display: none; text-align: center; padding: 2rem 0">
+              Koi project match nahi hua — filter reset karein.
+            </p>
+          </section>
+
+          <!-- CHAPTER 7: CONNECT -->
+          <section id="connect" class="card-hairline chapter">
+            <p class="eyebrow font-mono">07 // CONNECT</p>
+            <h2 class="chapter-title font-display">Baat Karte Hain</h2>
+            <p class="muted">
+              Collaborate karna ho, kisi repo par issue report karna ho, ya mobile-first dev workflow par discuss karna ho
+              — seedha connect karein:
+            </p>
+
+            <div class="two-col" style="margin-top: 1.15rem">
+              <div class="inner-box" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap">
+                <div>
+                  <div class="font-mono" style="font-weight: 700">GitHub</div>
+                  <div class="font-mono" style="font-size: 0.8rem; color: var(--cyber)">@spidertox</div>
+                  <div class="muted" style="font-size: 0.78rem">27 public repos · Intelli &amp; Android apps</div>
+                </div>
+                <div style="display: flex; gap: 0.45rem">
+                  <button type="button" class="btn font-mono" data-copy="@spidertox">Copy</button>
+                  <a href="https://github.com/spidertox" target="_blank" rel="noopener noreferrer" class="btn btn-primary font-mono">Open ↗</a>
+                </div>
+              </div>
+
+              <div class="inner-box" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap">
+                <div>
+                  <div class="font-mono" style="font-weight: 700">Instagram</div>
+                  <div class="font-mono" style="font-size: 0.8rem; color: #e4405f">@vansh.rtx</div>
+                  <div class="muted" style="font-size: 0.78rem">Updates, visuals &amp; behind-the-scenes</div>
+                </div>
+                <div style="display: flex; gap: 0.45rem">
+                  <button type="button" class="btn font-mono" data-copy="@vansh.rtx">Copy</button>
+                  <a href="https://www.instagram.com/vansh.rtx/" target="_blank" rel="noopener noreferrer" class="btn btn-primary font-mono">Open ↗</a>
+                </div>
+              </div>
+
+              <div class="inner-box" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap">
+                <div>
+                  <div class="font-mono" style="font-weight: 700">Hugging Face</div>
+                  <div class="font-mono" style="font-size: 0.8rem; color: var(--amber)">@Krishnaaslxy</div>
+                  <div class="muted" style="font-size: 0.78rem">6 storage buckets including KR30-k (1.56 TB)</div>
+                </div>
+                <div style="display: flex; gap: 0.45rem">
+                  <button type="button" class="btn font-mono" data-copy="@Krishnaaslxy">Copy</button>
+                  <a href="https://huggingface.co/Krishnaaslxy" target="_blank" rel="noopener noreferrer" class="btn btn-primary font-mono">Open ↗</a>
+                </div>
+              </div>
+
+              <div class="inner-box" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap">
+                <div>
+                  <div class="font-mono" style="font-weight: 700">Main Portfolio</div>
+                  <div class="font-mono" style="font-size: 0.8rem; color: var(--cyber)">spidertox.github.io/KRISHNA</div>
+                  <div class="muted" style="font-size: 0.78rem">Existing hacker-terminal portfolio page</div>
+                </div>
+                <div style="display: flex; gap: 0.45rem">
+                  <button type="button" class="btn font-mono" data-copy="https://spidertox.github.io/KRISHNA/">Copy</button>
+                  <a href="./" class="btn btn-primary font-mono">Visit ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner font-mono">
+        <div>
+          <strong style="color: var(--ink)">KRISHNA · @spidertox</strong> — Separate Standalone Hinglish Blog Page
+        </div>
+        <div style="display: flex; gap: 0.5rem">
+          <a href="./" class="btn font-mono">← Portfolio</a>
+          <a href="#top" class="btn font-mono">cd ~ (Top) ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast font-mono" role="status" aria-live="polite"></div>
+
+    <script>
+      const PROJECTS = [
+        {
+          name: 'Intelli AI',
+          category: 'intelli',
+          badge: 'GPLv3 · ai.intelli',
+          summary:
+            'Android AI coding workspace: Antigravity, Claude Code, OpenCode aur Codex agents + real ARM64 Linux terminal, Go bridge, code editor, 10 MCPs & browser.',
+          tags: ['Kotlin', 'Jetpack Compose', 'Go', 'Termux'],
+          links: [
+            { label: 'Website', url: 'https://spidertox.github.io/Intelli/' },
+            { label: 'GitHub', url: 'https://github.com/spidertox/Intelli' },
+          ],
+        },
+        {
+          name: 'Intelli for VS Code',
+          category: 'intelli',
+          badge: 'Marketplace · Open VSX',
+          summary:
+            'Antigravity, Claude Code, Codex aur OpenCode ke liye ek unified VS Code sidebar chat — Connect phone feature ke saath.',
+          tags: ['TypeScript', 'VS Code', 'Agents', 'MCP'],
+          links: [
+            { label: 'Marketplace', url: 'https://marketplace.visualstudio.com/items?itemName=spidertox.intelli-vscode-extension' },
+            { label: 'GitHub', url: 'https://github.com/spidertox/Intelli-vscode-extension' },
+          ],
+        },
+        {
+          name: 'Intelli Browser Bridge',
+          category: 'intelli',
+          badge: 'Chrome Web Store',
+          summary:
+            'Chrome/Brave/Edge extension (ID: kbdjcdlfeoijcchepbldpldeaeijgibi) jo VS Code agents ko real browser automation aur console/network logs deta hai.',
+          tags: ['Chrome Extension', 'Browser MCP', 'JavaScript'],
+          links: [
+            { label: 'Web Store', url: 'https://chromewebstore.google.com/detail/intelli-browser-bridge/kbdjcdlfeoijcchepbldpldeaeijgibi' },
+            { label: 'GitHub', url: 'https://github.com/spidertox/Intelli-browser-extension' },
+          ],
+        },
+        {
+          name: 'Intelli Mini Apps & Plugins',
+          category: 'intelli',
+          badge: '8 .agapp + 4 Skills',
+          summary:
+            'Signed HTML/CSS/JS mini apps (Showcase, Habits, Notes, Sky, Gallery, Focus, Dev Toolbox, Explorer) + skill plugins (rea, android-dev, browser_skill, clippolish).',
+          tags: ['Mini App SDK', 'REA', 'Android Dev', 'i18n'],
+          links: [
+            { label: 'Mini Apps', url: 'https://github.com/spidertox/Intelli-mini-apps' },
+            { label: 'Plugins', url: 'https://github.com/spidertox/Intelli-plugins' },
+            { label: 'Languages', url: 'https://github.com/spidertox/Intelli-languages' },
+          ],
+        },
+        {
+          name: 'Termux Bootstrap, API & X12',
+          category: 'intelli',
+          badge: 'Companion Infra',
+          summary:
+            'Intelli ke liye automated rootfs bootstrap builder, ai.intelli.api hardware socket bridge APK, aur ai.intelli.x12 native NDK X11 GUI server.',
+          tags: ['Shell', 'Java', 'Android NDK', 'X11'],
+          links: [
+            { label: 'Bootstrap', url: 'https://github.com/spidertox/Termux-botstrap' },
+            { label: 'Termux:API', url: 'https://github.com/spidertox/Termux-api' },
+            { label: 'Termux:X12', url: 'https://github.com/spidertox/Termux-x12' },
+          ],
+        },
+        {
+          name: 'Bharat Browser',
+          category: 'community',
+          badge: 'Kotlin · Privacy-First',
+          summary:
+            '"Apni Bhasha, Apna Internet" — India-first ad-free Android browser (Hindi, Bengali, Marathi, Tamil, Telugu + Bhojpuri/Maithili), 120+ domain AdBlockEngine, Govt/Student/Farmer modes.',
+          tags: ['Kotlin', 'Compose', 'AdBlockEngine', 'Multi-lang'],
+          links: [{ label: 'GitHub', url: 'https://github.com/spidertox/Bharat-Browser-' }],
+        },
+        {
+          name: 'Laya Music Player',
+          category: 'android',
+          badge: 'GPL-3.0 · Android 8+',
+          summary:
+            'Calm Liquid Glass UI open-source music player: Jetpack Compose, Media3, Room, Hilt, synced word-level lyrics, Automix, SMB/WebDAV, Spotify import & Discord RPC.',
+          tags: ['Kotlin', 'Media3', 'Liquid Glass', 'Hilt'],
+          links: [{ label: 'GitHub', url: 'https://github.com/spidertox/Laya-' }],
+        },
+        {
+          name: 'Arya & Maya-3D Voice AI',
+          category: 'android',
+          badge: 'Early v0.2 / v0.5 · Gemini Live',
+          summary:
+            'Open-source voice AI companion & agent talking directly to Gemini Live API in Hindi, English & Hinglish — Keystore-encrypted API key, wake word, zero ads/servers.',
+          tags: ['Kotlin 2.2', 'Gemini Live', 'Material 3', 'Voice AI'],
+          links: [
+            { label: 'Arya', url: 'https://github.com/spidertox/Arya' },
+            { label: 'Maya-3D', url: 'https://github.com/spidertox/Maya-3D-' },
+          ],
+        },
+        {
+          name: 'TRACEON, RUNNING & Cast',
+          category: 'android',
+          badge: 'Local-First Kotlin',
+          summary:
+            'TRACEON (Room knowledge graph digital memory), RUNNING (offline MapLibre + Esri satellite GPS tracker), aur Cast (Kotlin TV cast app).',
+          tags: ['Room', 'MapLibre', 'Knowledge Graph', 'GPS'],
+          links: [
+            { label: 'TRACEON', url: 'https://github.com/spidertox/TRACEON' },
+            { label: 'RUNNING', url: 'https://github.com/spidertox/RUNNING' },
+            { label: 'Cast', url: 'https://github.com/spidertox/Cast' },
+          ],
+        },
+        {
+          name: 'Belanagar, Vishwakarma & Bhagat Baba',
+          category: 'community',
+          badge: 'Community Web Portals',
+          summary:
+            'Belanagar digital village portal (Vercel + Telegram JSON backend), Vishwakarma Puja 2026 event site (React + Leaflet), aur Bhagat Baba Hindi PWA.',
+          tags: ['React', 'Vite', 'PWA', 'Leaflet'],
+          links: [
+            { label: 'Belanagar', url: 'https://belanagar-portal.vercel.app' },
+            { label: 'Bhagat Baba', url: 'https://spidertox.github.io/bhagat-baba/' },
+            { label: 'Vishwakarma', url: 'https://github.com/spidertox/Vishwakarma-puja' },
+          ],
+        },
+        {
+          name: 'KR30-k (Hugging Face)',
+          category: 'ai',
+          badge: '1.56 TB · 119 Files',
+          summary:
+            'Hugging Face storage bucket holding Moonshot AI ke open-weight Kimi K3 model files ki copy (as of 14 Oct 2026), @Krishnaaslxy ke 6 buckets me se ek.',
+          tags: ['Hugging Face', 'Kimi K3', 'Open Weights', '1.56 TB'],
+          links: [{ label: 'Open Bucket', url: 'https://huggingface.co/buckets/Krishnaaslxy/KR30-k' }],
+        },
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let toastTimer = null;
+
+      const grid = document.getElementById('projectsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const searchInput = document.getElementById('projectSearch');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const progressBar = document.getElementById('progressBar');
+      const toast = document.getElementById('toast');
+      const tocLinks = document.querySelectorAll('[data-toc]');
+      const sections = document.querySelectorAll('section.chapter');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast('Copied: ' + text);
+        } catch {
+          showToast('Copy nahi ho paya');
+        }
+      }
+
+      function renderProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PROJECTS.filter((item) => {
+          const matchesCat = activeFilter === 'all' || item.category === activeFilter;
+          const haystack = (item.name + ' ' + item.summary + ' ' + item.tags.join(' ')).toLowerCase();
+          return matchesCat && (!q || haystack.includes(q));
+        });
+
+        grid.innerHTML = '';
+        emptyState.style.display = filtered.length ? 'none' : 'block';
+
+        filtered.forEach((proj) => {
+          const card = document.createElement('article');
+          card.className = 'project-card';
+
+          const top = document.createElement('div');
+          top.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem">
+              <h3 class="font-display" style="margin:0;font-size:1.08rem;color:var(--ink)"></h3>
+              <span class="tag font-mono" style="color:var(--cyber);border-color:rgba(36,123,255,0.35)"></span>
+            </div>
+            <p style="margin:0 0 0.85rem;font-size:0.87rem;color:var(--muted)"></p>
+            <div class="tag-row"></div>
+          `;
+          top.querySelector('h3').textContent = proj.name;
+          top.querySelector('span').textContent = proj.badge;
+          top.querySelector('p').textContent = proj.summary;
+
+          const tagRow = top.querySelector('.tag-row');
+          proj.tags.forEach((t) => {
+            const span = document.createElement('span');
+            span.className = 'tag font-mono';
+            span.textContent = t;
+            tagRow.appendChild(span);
+          });
+
+          const linksDiv = document.createElement('div');
+          linksDiv.className = 'card-links font-mono';
+          proj.links.forEach((lnk) => {
+            const a = document.createElement('a');
+            a.className = 'btn';
+            a.href = lnk.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = lnk.label + ' ↗';
+            linksDiv.appendChild(a);
+          });
+
+          card.appendChild(top);
+          card.appendChild(linksDiv);
+          grid.appendChild(card);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderProjects();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy));
+      });
+
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+        progressBar.style.width = pct.toFixed(1) + '%';
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle('active', link.dataset.toc === id);
+              });
+            });
+          },
+          { rootMargin: '-20% 0px -65% 0px' }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      renderProjects();
+    </script>
+  </body>
+</html>
